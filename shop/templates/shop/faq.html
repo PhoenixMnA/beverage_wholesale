@@ -1,0 +1,60 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Frequently Asked Questions - LiquidGold{% endblock %}
+
+{% block content %}
+<style>
+    .faq-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    .faq-item {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        padding: 1.5rem;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .faq-question {
+        color: #0f172a;
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .faq-answer {
+        color: #475569;
+        line-height: 1.6;
+        margin: 0;
+    }
+</style>
+
+<div class="faq-container">
+    <h2 style="text-align: center; color: #0f172a; margin-bottom: 0.5rem;">Frequently Asked Questions</h2>
+    <p style="text-align: center; color: #64748b; margin-bottom: 2.5rem;">Quick answers about our bulk ordering process, delivery windows, and payments.</p>
+
+    <div class="faq-item">
+        <div class="faq-question">📌 What is the minimum order quantity?</div>
+        <p class="faq-answer">Because we operate strictly as a wholesale supplier, our minimum order is 1 full case or crate per beverage item. We do not break down packages to sell individual single cans or bottles.</p>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">🚚 How long does delivery take?</div>
+        <p class="faq-answer">Once your order is completed and verified on our system, our delivery trucks will have your items dropped off at your business or location within 24 to 48 hours.</p>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">💳 What payment methods do you accept?</div>
+        <p class="faq-answer">We receive immediate order transactions directly through our online checkout portal. For regular, high-volume businesses and long-term retail partners, you can contact our sales office to apply for flexible weekly or monthly invoicing accounts.</p>
+    </div>
+
+    <div class="faq-item">
+        <div class="faq-question">📦 Does adding items to my cart reserve them?</div>
+        <p class="faq-answer">No, items sitting in your shopping cart are not held or reserved. To guarantee that your stock is locked in and won't sell out, you must fully complete the checkout process.</p>
+    </div>
+</div>
+{% endblock %}

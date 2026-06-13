@@ -1,0 +1,116 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Contact Us - LiquidGold Wholesalers{% endblock %}
+
+{% block content %}
+<style>
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2.5rem;
+        margin-top: 1.5rem;
+    }
+    .contact-form-panel {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.75rem;
+        padding: 2rem;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    }
+    .form-group {
+        margin-bottom: 1.25rem;
+    }
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #0f172a;
+        font-size: 0.9rem;
+    }
+    .form-control {
+        width: 100%;
+        padding: 0.65rem 0.75rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 0.375rem;
+        font-size: 1rem;
+        box-sizing: border-box;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: #0f172a;
+    }
+    .info-block {
+        background: #f8fafc;
+        border-left: 4px solid #0f172a;
+        padding: 1.25rem;
+        border-radius: 0 0.5rem 0.5rem 0;
+        margin-bottom: 1.5rem;
+    }
+</style>
+
+<h2>Contact Our Team</h2>
+<p style="color: #64748b; margin-bottom: 2rem;">Have questions about bulk orders, pricing, or delivery schedules? Reach out to us directly.</p>
+
+<div class="contact-grid">
+    <div class="contact-form-panel">
+        <h3 style="margin-top: 0; margin-bottom: 1.5rem; color: #0f172a;">Send Us a Message</h3>
+        <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent successfully. Our team will get back to you within 24 hours.');">
+            <div class="form-group">
+                <label>Your Name / Company Name</label>
+                <input type="text" class="form-control" placeholder="e.g., John Doe / ABC Retail" required>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" class="form-control" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number (Optional)</label>
+                <input type="tel" class="form-control" placeholder="e.g., +233 24 000 0000">
+            </div>
+            <div class="form-group">
+                <label>Your Message</label>
+                <textarea class="form-control" rows="5" placeholder="How can we help you with your wholesale order?" required></textarea>
+            </div>
+            <button type="submit" class="btn" style="width: 100%; background-color: #0f172a; padding: 0.75rem; color: white; border: none; border-radius: 0.375rem; font-weight: 600; cursor: pointer;">Send Message</button>
+        </form>
+    </div>
+
+    <div>
+        <h3 style="margin-top: 0; margin-bottom: 1.5rem; color: #0f172a;">Our Location & Details</h3>
+        
+        <div class="info-block">
+            <strong style="color: #0f172a; display: block; margin-bottom: 0.25rem;">📍 Warehouse Address</strong>
+            <span style="color: #475569; line-height: 1.5; display: block;">
+                LiquidGold Wholesalers Complex<br>
+                Bay 14, Industrial Logistics Grid Northwest<br>
+                Accra, Greater Accra Region
+            </span>
+        </div>
+
+        <div class="info-block">
+            <strong style="color: #0f172a; display: block; margin-bottom: 0.25rem;">📞 Phone Numbers</strong>
+            <span style="color: #475569; line-height: 1.5; display: block;">
+                <strong>Main Office:</strong> +233 (0) 30 212 3456<br>
+                <strong>Bulk Sales Desk:</strong> +233 (0) 24 555 7890
+            </span>
+        </div>
+
+        <div class="info-block">
+            <strong style="color: #0f172a; display: block; margin-bottom: 0.25rem;">✉️ Email Addresses</strong>
+            <span style="color: #475569; display: block; font-family: monospace; font-size: 0.95rem;">
+                sales@liquidgoldwholesale.com<br>
+                support@liquidgoldwholesale.com
+            </span>
+        </div>
+
+        <div class="info-block">
+            <strong style="color: #0f172a; display: block; margin-bottom: 0.25rem;">⏰ Business Hours</strong>
+            <span style="color: #475569; line-height: 1.5; display: block;">
+                Monday - Friday: 8:00 AM - 5:00 PM<br>
+                Saturday: 9:00 AM - 2:00 PM<br>
+                <span style="color: #ef4444; font-weight: 600;">* Closed on Sundays & Public Holidays *</span>
+            </span>
+        </div>
+    </div>
+</div>
+{% endblock %}

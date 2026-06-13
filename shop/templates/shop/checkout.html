@@ -1,0 +1,48 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Invoice Manifest Review{% endblock %}
+
+{% block content %}
+<style>
+    .checkout-container {
+        max-width: 600px;
+        margin: 0 auto;
+        background: white;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        border: 1px solid #e2e8f0;
+    }
+    .item-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+        border-bottom: 1px dashed #cbd5e1;
+    }
+</style>
+
+<div class="checkout-container">
+    <h2>Review Bulk Order Manifest</h2>
+    <p style="color: #64748b; margin-bottom: 1.5rem;">Verify items before pushing transactions into our main warehouse ledger lines.</p>
+    
+    <div>
+        {% for item in items %}
+            <div class="item-row">
+                <span>{{ item.product.name }} (x{{ item.quantity }})</span>
+                <strong>${{ item.get_total }}</strong>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 1.5rem; font-size: 1.3rem; display: flex; justify-content: space-between;">
+        <span>Grand Total Invoice Due:</span>
+        <strong style="color: #0f172a;">${{ order.get_cart_total }}</strong>
+    </div>
+
+    <form method="POST" style="margin-top: 2rem;">
+        {% csrf_token %}
+        <button type="submit" class="btn" style="width: 100%; background-color: #10b981; font-size: 1rem; padding: 0.75rem;">
+            Submit Official Order Manifest
+        </button>
+    </form>
+</div>
+{% endblock %}

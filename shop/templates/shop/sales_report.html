@@ -1,0 +1,67 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Corporate Analytics Sales Ledger{% endblock %}
+
+{% block content %}
+<style>
+    .metrics-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+    }
+    .metric-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 0.5rem;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .metric-val {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-top: 0.5rem;
+    }
+</style>
+
+<h2>Executive Wholesale Analytics Engine</h2>
+<p style="color: #64748b; margin-bottom: 2rem;">Tracks real-time system revenue loops and processing transaction history stacks.</p>
+
+<div class="metrics-bar">
+    <div class="metric-card" style="border-left: 4px solid #10b981;">
+        <span style="color: #64748b; text-transform: uppercase; font-size: 0.75rem; font-weight: 700;">Global Platform Revenue Balance</span>
+        <div class="metric-val">${{ total_sales }}</div>
+    </div>
+    <div class="metric-card" style="border-left: 4px solid #3b82f6;">
+        <span style="color: #64748b; text-transform: uppercase; font-size: 0.75rem; font-weight: 700;">Bulk Quantities Dispatched</span>
+        <div class="metric-val">{{ total_cases_sold }} Crates</div>
+    </div>
+</div>
+
+<h3>Historical Invoiced Transactions Stack Log</h3>
+<table style="width:100%; border-collapse: collapse; background: white; border-radius: 0.5rem; overflow:hidden;">
+    <thead>
+        <tr style="background: #0f172a; color: white; text-align: left;">
+            <th style="padding: 1rem;">Order Registry Reference</th>
+            <th style="padding: 1rem;">Client Identity Profile</th>
+            <th style="padding: 1rem;">Timestamp Logged</th>
+            <th style="padding: 1rem;">Secure Invoice System ID Hash</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for order in orders %}
+        <tr style="border-bottom: 1px solid #e2e8f0;">
+            <td style="padding: 1rem;">Order Manifest #{{ order.id }}</td>
+            <td style="padding: 1rem;"><code>{{ order.customer.user.username }}</code></td>
+            <td style="padding: 1rem; color: #64748b;">{{ order.date_ordered }}</td>
+            <td style="padding: 1rem;"><code style="background: #f1f5f9; padding: 0.25rem 0.5rem; border-radius: 4px;">{{ order.transaction_id }}</code></td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" style="text-align: center; padding: 2rem; color: #64748b;">No wholesale transactions loops recorded in active system registers yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

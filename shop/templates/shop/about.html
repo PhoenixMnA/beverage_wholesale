@@ -1,0 +1,64 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}About Us - LiquidGold Wholesalers{% endblock %}
+
+{% block content %}
+<style>
+    .about-hero {
+        background: #0f172a;
+        color: white;
+        padding: 3rem 2rem;
+        border-radius: 0.75rem;
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+    .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    .about-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        padding: 1.75rem;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .about-card h3 {
+        color: #0f172a;
+        margin-top: 0;
+    }
+    .about-card p {
+        color: #64748b;
+        line-height: 1.6;
+    }
+</style>
+
+<div class="about-hero">
+    <h2 style="margin: 0; font-size: 2.25rem;">About LiquidGold Wholesalers</h2>
+    <p style="color: #94a3b8; margin-top: 0.5rem; font-size: 1.1rem;">Your reliable partner for bulk beverage supply.</p>
+</div>
+
+<section style="margin-bottom: 3rem;">
+    <h3 style="color: #0f172a; font-size: 1.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem;">Who We Are</h3>
+    <p style="color: #334155; line-height: 1.7; font-size: 1.05rem;">
+        Founded to make wholesale beverage buying quick and simple, LiquidGold supplies local retail shops, supermarkets, restaurants, hotels, and event organizers with all their drink needs. We source high-quality products directly from official bottling partners, bringing you top brands at highly competitive wholesale prices. Whether you need to restock your store or supply a large event, we make sure your order is packed, tracked, and delivered smoothly.
+    </p>
+</section>
+
+<div class="about-grid">
+    <div class="about-card" style="border-top: 4px solid #10b981;">
+        <h3>Fast Delivery</h3>
+        <p>We know time is money for your business. Once your order is confirmed, our delivery team gets your crates to your location within 24 to 48 hours.</p>
+    </div>
+    <div class="about-card" style="border-top: 4px solid #3b82f6;">
+        <h3>Direct Sourcing</h3>
+        <p>We work directly with major beverage brands and manufacturers, meaning every case you buy is 100% authentic and fresh from the factory.</p>
+    </div>
+    <div class="about-card" style="border-top: 4px solid #0f172a;">
+        <h3>Easy Order Tracking</h3>
+        <p>Our digital system automatically generates clear, professional receipts and tracking IDs for every purchase, making it easy for your accounting team to keep records.</p>
+    </div>
+</div>
+{% endblock %}

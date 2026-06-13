@@ -1,0 +1,17 @@
+{% extends 'shop/base.html' %}
+
+{% block title %}Transaction Dispatched Successfully{% endblock %}
+
+{% block content %}
+<div style="text-align: center; max-width: 600px; margin: 4rem auto; background: white; padding: 3rem; border-radius: 0.5rem; box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);">
+    <h1 style="color: #10b981; font-size: 3rem; margin-top: 0;">✅</h1>
+    <h2 style="color: #0f172a;">Invoice Dispatched Successfully!</h2>
+    <p style="color: #64748b; line-height: 1.6;">Thank you for your corporate purchase allocation with LiquidGold Wholesalers. The tracking metrics profile hash generated for your fulfillment reference is:</p>
+    
+    <div style="background: #f1f5f9; padding: 1rem; border-radius: 0.375rem; margin: 1.5rem 0; font-family: monospace; font-size: 1.1rem; color: #1e293b;">
+        {{ order.transaction_id }}
+    </div>
+
+    <a href="{% url 'homepage' %}" class="btn" style="display: inline-block; margin-top: 1rem;">Return to Main Inventory Catalog</a>
+</div>
+{% endblock %}

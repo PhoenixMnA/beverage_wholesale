@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LiquidGold Wholesalers{% endblock %}</title>
+    <style>
+        /* Modern Minimalist Global Styles */
+        :root {
+            --primary: #0f172a;
+            --accent: #e2e8f0;
+            --success: #10b981;
+            --text: #334155;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            background-color: #f8fafc;
+        }
+        navbar {
+            background-color: var(--primary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: 500;
+        }
+        navbar .brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            background-color: #cbd5e1;
+            font-size: 0.875rem;
+        }
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <navbar>
+        <div class="brand"><a href="{% url 'homepage' %}">🍾 LiquidGold</a></div>
+        <div>
+            <a href="{% url 'homepage' %}">Shop</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'faq' %}">FAQs</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            
+            <a href="{% url 'cart' %}">Cart 🛒 (<span id="cart-total">{{ global_cart_count }}</span>)</a>
+            
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                    <a href="{% url 'sales_report' %}" style="color: #fbbf24;">Reports 📈</a>
+                {% endif %}
+                <a href="{% url 'logout' %}" class="btn" style="background-color: #ef4444;">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}" class="btn">Register</a>
+            {% endif %}
+        </div>
+    </navbar>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 LiquidGold Wholesale Management System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Inject global authorization parameters from Django backend
+        const user = "{{ request.user }}";
+        const csrfToken = "{{ csrf_token }}";
+
+        // Modern Event Delegation: Listens directly at the document root
+        document.addEventListener('click', function(e) {
+            // Checks if the clicked element (or its parent) has the update-cart class
+            const button = e.target.closest('.update-cart');
+            
+            if (button) {
+                e.preventDefault();
+                e.stopPropagation(); // Halts event bubbling to prevent double firing entirely
+                
+                const productId = button.dataset.product;
+                const action = button.dataset.action;
+                
+                if (user === 'AnonymousUser') {
+                    window.location.href = "{% url 'login' %}";
+                } else {
+                    updateUserOrder(productId, action);
+                }
+            }
+        });
+
+        function updateUserOrder(productId, action) {
+            const url = '/update_item/';
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken,
+                },
+                body: JSON.stringify({'productId': productId, 'action': action})
+            })
+            .then((response) => {
+                if (response.status === 401) {
+                    window.location.href = "{% url 'login' %}";
+                    return;
+                }
+                return response.json();
+            })
+            .then((data) => {
+                if (data && data.status === 'success') {
+                    // Update layout cart badge data text live
+                    const cartTotalElement = document.getElementById('cart-total');
+                    if (cartTotalElement) {
+                        cartTotalElement.innerText = data.cart_items;
+                    }
+                    
+                    // If the user happens to modify things on the cart view page itself, trigger a reload to update totals
+                    if (window.location.pathname === '/cart/') {
+                        location.reload();
+                    }
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
